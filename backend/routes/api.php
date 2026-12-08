@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\PaymentController;
 
 Route::get('/status', function () {
     return response()->json([
@@ -9,3 +10,7 @@ Route::get('/status', function () {
         'message' => 'API funcionando corretamente!'
     ]);
 });
+
+Route::post('/payments', [PaymentController::class, 'store']);
+
+Route::get('/payments/{uuid}', [PaymentController::class, 'show']);
